@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MercaSano — Tu mercado inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="content-scroll">
+
+      <!-- Header -->
+      <header class="header">
+        <div class="brand" onclick="navigate('scan')">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L21.5 8H6"/>
+              <circle cx="9.5" cy="20.5" r="1.2"/>
+              <circle cx="17.5" cy="20.5" r="1.2"/>
+              <path d="M12.5 11.5c1.5-1.5 4-1.5 4.5-1.5-.2 2.5-1.5 4-4.5 1.5z" fill="#2E7D5B" stroke="#FFFFFF" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <span class="brand-name font-display">Merca<span>Sano</span></span>
+        </div>
+
+        <div class="header-actions">
+          <span id="quota-pill" class="scan-quota-pill" onclick="navigate('plans')">3 gratis</span>
+          <button class="profile-btn" onclick="openLoginModal()">
+            <span class="avatar-dot" id="user-avatar">U</span>
+            <span id="user-label">Ingresar</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- VISTA 1: ESCANEAR -->
+      <section id="view-scan" class="screen fade-in">
+        <p class="eyebrow"><span class="live-dot"></span> Beta Oficial · Plan Gratis</p>
+        <h1 class="title font-display" id="hero-greeting">Merca mejor.<br>Gasta menos.</h1>
+        <p class="subtitle">Escanea tu tirilla o lista. Detectamos ultraprocesados, alertas de salud y sustitutos más económicos.</p>
+
+        <div class="slider-wrap">
+          <div class="slider-track" id="slider-track">
+            <div class="slide">
+              <div class="slide-icon green">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/></svg>
+              </div>
+              <div>
+                <p class="slide-title font-display">Ahorra hasta $48.000/mes</p>
+                <p class="slide-desc">Comparamos sustitutos más sanos en D1, Ara, Éxito y plaza local.</p>
+              </div>
+            </div>
+            <div class="slide">
+              <div class="slide-icon orange">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <div>
+                <p class="slide-title font-display">Alertas de salud al instante</p>
+                <p class="slide-desc">Identificamos exceso de azúcar, nitritos y sodio ocultos en tu compra.</p>
+              </div>
+            </div>
+            <div class="slide">
+              <div class="slide-icon dark">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8L4 12l6.1 3.2L12 21l1.9-5.8L20 12l-6.1-3.2Z"/></svg>
+              </div>
+              <div>
+                <p class="slide-title font-display">Asesor IA contextual</p>
+                <p class="slide-desc">Toca el botón flotante para resolver dudas sobre tus productos.</p>
+              </div>
+            </div>
+          </div>
+          <div class="slider-dots">
+            <span class="s-dot active" onclick="goSlide(0)"></span>
+            <span class="s-dot" onclick="goSlide(1)"></span>
+            <span class="s-dot" onclick="goSlide(2)"></span>
+          </div>
+        </div>
+
+        <div id="lock-banner" class="lock-banner hidden">
+          <h3 class="font-display">Límite de 3 escaneos gratis alcanzado</h3>
+          <p>En esta beta piloto puedes reiniciar el demo en la pestaña Planes.</p>
+          <button class="btn btn-upgrade font-display" onclick="navigate('plans')">Ver planes</button>
+        </div>
+
+        <div class="card">
+          <input type="file" id="receipt-input" accept="image/*" capture="environment" class="hidden" />
+          <div class="scan-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+              <line class="scan-line-animated" x1="6" y1="12" x2="18" y2="12" stroke="#2E7D5B" stroke-width="2"/>
+            </svg>
+          </div>
+          <h2 class="card-title font-display">Escanea tu tirilla o lista</h2>
+          <p class="card-desc">D1, Ara, Éxito, Olímpica o tu lista escrita a mano.</p>
+
+          <button id="btn-camera" class="btn btn-primary font-display" onclick="triggerScanInput()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>
+            </svg>
+            Tomar o subir foto
+          </button>
+
+          <button id="btn-demo" class="btn btn-secondary" onclick="startAnalysisFlow(null)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="2">
+              <path d="m12 3-1.9 5.8L4 12l6.1 3.2L12 21l1.9-5.8L20 12l-6.1-3.2Z"/>
+            </svg>
+            Probar con recibo de ejemplo
+          </button>
+
+          <p class="privacy-note">Orientación educativa. No subas fotos donde aparezcan tu cédula o datos de tarjeta.</p>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <p class="kpi-label">Ahorro promedio</p>
+            <p class="kpi-val font-display">$48.000</p>
+            <p class="kpi-sub">por mes / hogar</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Meta de salud</p>
+            <p class="kpi-val font-display">82 / 100</p>
+            <p class="kpi-sub">+14% este mes</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: PROCESANDO -->
+      <section id="view-loading" class="screen loading-screen hidden fade-in">
+        <div class="loading-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+            <circle cx="11.5" cy="14.5" r="2.5"/><line x1="13.5" y1="16.5" x2="15.5" y2="18.5"/>
+          </svg>
+        </div>
+        <h2 class="loading-title font-display">Analizando tu compra...</h2>
+        <p id="loading-status" class="loading-status">Extrayendo productos y precios de la tirilla</p>
+        <div class="progress-track"><div id="loading-bar" class="progress-fill"></div></div>
+      </section>
+
+      <!-- VISTA 3: RESULTADOS -->
+      <section id="view-results" class="screen hidden fade-in">
+        <button class="back-btn" onclick="resetToScan()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Nuevo escaneo
+        </button>
+
+        <div class="impact-card">
+          <div class="impact-top">
+            <div>
+              <p class="impact-label">Ahorro potencial detectado</p>
+              <p class="impact-amount font-display" id="res-ahorro">$28.400 <span>COP</span></p>
+            </div>
+            <div class="impact-pill" id="res-pct-ahorro">-22% gasto</div>
+          </div>
+          <p style="font-size: 11px; color: rgba(255,255,255,0.75);">Al reemplazar productos en rojo por alternativas locales más naturales.</p>
+        </div>
+
+        <div class="skills-card">
+          <div class="skills-title"><span>Índice de calidad de tu cesta</span><span style="color: var(--esmeralda);" id="res-indice">68 / 100</span></div>
+          <div class="skill-row">
+            <div class="skill-meta"><span class="skill-name">Alimentos naturales</span><span class="skill-val" id="val-naturales">72%</span></div>
+            <div class="bar-bg"><div class="bar-fill bar-green" id="bar-naturales" data-width="72%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-meta"><span class="skill-name">Riesgo azúcar / sodio</span><span class="skill-val" style="color: var(--terracota);" id="val-riesgo">44%</span></div>
+            <div class="bar-bg"><div class="bar-fill bar-orange" id="bar-riesgo" data-width="44%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-meta"><span class="skill-name">Eficiencia de presupuesto</span><span class="skill-val" id="val-presupuesto">78%</span></div>
+            <div class="bar-bg"><div class="bar-fill bar-dark" id="bar-presupuesto" data-width="78%"></div></div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button id="tab-summary" class="tab-btn active" onclick="switchTab('summary')">Resumen</button>
+          <button id="tab-alerts" class="tab-btn" onclick="switchTab('alerts')">Alertas (2)</button>
+          <button id="tab-swaps" class="tab-btn" onclick="switchTab('swaps')">Ahorro</button>
+        </div>
+
+        <div id="panel-summary" class="list fade-in"></div>
+        <div id="panel-alerts" class="list hidden fade-in"></div>
+        <div id="panel-swaps" class="list hidden fade-in"></div>
+      </section>
+
+      <!-- VISTA 4: PROGRESO -->
+      <section id="view-progress" class="screen hidden fade-in">
+        <p class="eyebrow">Historial y metas</p>
+        <h2 class="title font-display" style="font-size: 25px;">Tu evolución</h2>
+        <p class="subtitle" style="margin-bottom: 16px;">Comparativo de tus últimos mercados auditados.</p>
+
+        <div class="impact-card" style="background: var(--esmeralda);">
+          <p class="impact-label">Ahorro acumulado (Piloto)</p>
+          <p class="impact-amount font-display">$74.200 <span>COP</span></p>
+          <p style="font-size: 11px; margin-top: 6px; color: rgba(255,255,255,0.85);">Al conectar Google Sheets, esta vista leerá tu historial real.</p>
+        </div>
+
+        <div class="list">
+          <div class="item-card"><div><p class="item-name">Mercado D1 · Ejemplo</p><p class="item-note">Puntaje de salud: 74/100</p></div><span class="saving-tag">-$18.400</span></div>
+          <div class="item-card"><div><p class="item-name">Supermercado Éxito · Ejemplo</p><p class="item-note">Puntaje de salud: 61/100</p></div><span class="saving-tag">-$28.400</span></div>
+          <div class="item-card"><div><p class="item-name">Tienda Ara · Ejemplo</p><p class="item-note">Puntaje de salud: 58/100</p></div><span class="saving-tag">-$27.400</span></div>
+        </div>
+      </section>
+
+      <!-- VISTA 5: PLANES (Solo Gratis activo en Beta Oficial) -->
+      <section id="view-plans" class="screen hidden fade-in">
+        <p class="eyebrow">Membresías MercaSano</p>
+        <h2 class="title font-display" style="font-size: 25px;">Planes</h2>
+        <p class="subtitle" style="margin-bottom: 16px;">Durante la fase piloto solo está activo el plan Gratis. Los planes pagos estarán disponibles próximamente.</p>
+
+        <div class="list" style="gap: 14px;">
+          <div class="plan-card active-plan">
+            <span class="plan-badge current">Activo en Beta</span>
+            <div class="plan-top">
+              <span class="plan-name font-display">Gratis</span>
+              <span class="plan-price font-display">$0 <span>COP</span></span>
+            </div>
+            <ul class="plan-features">
+              <li>&#10003; Hasta 3 escaneos de tirillas</li>
+              <li>&#10003; Semáforo nutricional y alertas básicas</li>
+              <li>&#10003; Sustitutos de ahorro sugeridos</li>
+            </ul>
+            <button class="btn btn-secondary" style="margin-top:0;" onclick="resetDemoQuota()">Reiniciar 3 escaneos de prueba</button>
+          </div>
+
+          <div class="plan-card coming-soon">
+            <span class="plan-badge soon">Próximamente</span>
+            <div class="plan-top">
+              <span class="plan-name font-display">Básico</span>
+              <span class="plan-price font-display">$9.900 <span>/mes</span></span>
+            </div>
+            <ul class="plan-features">
+              <li>&#10003; Escaneos ilimitados de facturas</li>
+              <li>&#10003; Alertas de ultraprocesados y sodio</li>
+              <li>&#10003; Historial de ahorro (3 meses)</li>
+            </ul>
+            <button class="btn btn-primary" disabled>Próximamente</button>
+          </div>
+
+          <div class="plan-card coming-soon">
+            <span class="plan-badge soon">Próximamente</span>
+            <div class="plan-top">
+              <span class="plan-name font-display">Completo</span>
+              <span class="plan-price font-display">$19.900 <span>/mes</span></span>
+            </div>
+            <ul class="plan-features">
+              <li>&#10003; Todo lo del plan Básico</li>
+              <li>&#10003; Asesor IA ilimitado 24/7</li>
+              <li>&#10003; Perfil familiar (niños, diabetes, HTA)</li>
+              <li>&#10003; Recetas semanales con tu mercado</li>
+            </ul>
+            <button class="btn btn-primary" disabled>Próximamente</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 6: TIPS -->
+      <section id="view-tips" class="screen hidden fade-in">
+        <p class="eyebrow">Guía práctica</p>
+        <h2 class="title font-display" style="font-size: 25px;">Tips de ahorro y salud</h2>
+        <p class="subtitle" style="margin-bottom: 16px;">Pequeños cambios que impactan tu cuerpo y tu billetera.</p>
+        <div class="list">
+          <div class="detail-card"><span class="saving-tag">Etiquetado Colombia</span><p class="detail-title" style="margin-top:4px;">Lee los primeros 3 ingredientes</p><p class="detail-body">Los ingredientes se ordenan de mayor a menor cantidad. Si azúcar o jarabe de maíz está entre los 3 primeros, es un postre disfrazado.</p></div>
+          <div class="detail-card"><span class="saving-tag">Ahorro en proteína</span><p class="detail-title" style="margin-top:4px;">Compara precio por gramo de proteína</p><p class="detail-body">Los huevos y las legumbres suelen costar hasta 3 veces menos por gramo de proteína que los embutidos.</p></div>
+          <div class="detail-card"><span class="saving-tag">Estrategia de compra</span><p class="detail-title" style="margin-top:4px;">Nunca merques con hambre</p><p class="detail-body">Los gastos hormiga en pasillos de galletas y snacks suben en promedio un 18% el valor total de la tirilla.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Botón flotante Asesor IA -->
+    <button class="ai-fab font-display" onclick="openAiChat()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="m12 3-1.9 5.8L4 12l6.1 3.2L12 21l1.9-5.8L20 12l-6.1-3.2Z"/>
+      </svg>
+      Asesor IA
+    </button>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button id="nav-scan" class="nav-btn active" onclick="navigate('scan')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+        Escanear
+      </button>
+      <button id="nav-progress" class="nav-btn" onclick="navigate('progress')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Progreso
+      </button>
+      <button id="nav-plans" class="nav-btn" onclick="navigate('plans')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Planes
+      </button>
+      <button id="nav-tips" class="nav-btn" onclick="navigate('tips')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+        Tips
+      </button>
+    </nav>
+
+    <!-- POP-UP DE BIENVENIDA: TÉRMINOS, HABEAS DATA Y COOKIES -->
+    <div id="legal-modal" class="modal-overlay center-modal hidden">
+      <div class="modal-card">
+        <div class="legal-logo">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L21.5 8H6"/>
+              <circle cx="9.5" cy="20.5" r="1.2"/>
+              <circle cx="17.5" cy="20.5" r="1.2"/>
+              <path d="M12.5 11.5c1.5-1.5 4-1.5 4.5-1.5-.2 2.5-1.5 4-4.5 1.5z" fill="#2E7D5B" stroke="#FFFFFF" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div>
+            <p class="brand-name font-display" style="font-size: 18px;">Merca<span>Sano</span></p>
+            <p style="font-size: 11px; color: var(--suave);">Bienvenido a la Beta Oficial</p>
+          </div>
+        </div>
+
+        <div class="legal-box">
+          <strong>Términos, Habeas Data y Cookies:</strong><br><br>
+          MercaSano ofrece orientación educativa sobre etiquetado nutricional y ahorro en compras. No reemplaza consulta médica ni nutricional profesional.<br><br>
+          En cumplimiento de la <strong>Ley 1581 de 2012 (Habeas Data en Colombia)</strong>, autorizas el tratamiento básico de los datos ingresados en esta fase piloto únicamente para analizar tirillas y mejorar la herramienta. Usamos <strong>cookies/almacenamiento local</strong> esenciales para guardar tu sesión y cuota de escaneos. Por seguridad, evita subir fotos donde aparezca tu número de cédula o datos bancarios.
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="legal-checkbox" onchange="toggleLegalAcceptBtn()" />
+          <span>Acepto los Términos y Condiciones, la Política de Habeas Data y el uso de cookies esenciales.</span>
+        </label>
+
+        <button id="btn-legal-accept" class="btn btn-primary font-display" disabled onclick="acceptLegalTerms()">
+          Aceptar y continuar
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Asesor IA -->
+    <div id="ai-modal" class="modal-overlay hidden" onclick="if(event.target.id==='ai-modal') closeAiChat()">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <div>
+            <h3 class="font-display" style="font-size: 16px; font-weight: 800; color: var(--bosque);">Asesor IA MercaSano</h3>
+            <p id="ai-context-label" style="font-size: 11px; color: var(--esmeralda); font-weight: 600;">Contexto: Escaneo de mercado</p>
+          </div>
+          <button class="close-btn" onclick="closeAiChat()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="chat-box" id="chat-box"></div>
+        <div class="quick-replies" id="quick-replies"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" class="input-field" placeholder="Escribe tu duda..." onkeypress="if(event.key==='Enter') sendChatMsg()" />
+          <button class="btn btn-primary" style="width: auto; padding: 0 16px;" onclick="sendChatMsg()">Enviar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Login -->
+    <div id="login-modal" class="modal-overlay hidden" onclick="if(event.target.id==='login-modal') closeLoginModal()">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <div>
+            <h3 class="font-display" style="font-size: 18px; font-weight: 800; color: var(--bosque);">Crea tu perfil MercaSano</h3>
+            <p style="font-size: 11px; color: var(--suave);">Guarda tu historial y metas mensuales (piloto)</p>
+          </div>
+          <button class="close-btn" onclick="closeLoginModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="input-group"><label class="input-label">¿Cómo te llamas?</label><input type="text" id="input-name" class="input-field" placeholder="Ej. Camila Gómez" /></div>
+        <div class="input-group"><label class="input-label">Correo electrónico</label><input type="email" id="input-email" class="input-field" placeholder="camila@correo.com" /></div>
+        <label class="input-label">Tu objetivo principal</label>
+        <div class="goal-pills">
+          <button type="button" class="goal-pill selected" onclick="selectGoal(this)">Ahorrar</button>
+          <button type="button" class="goal-pill" onclick="selectGoal(this)">Salud</button>
+          <button type="button" class="goal-pill" onclick="selectGoal(this)">Ambos</button>
+        </div>
+        <button class="btn btn-primary font-display" onclick="saveDemoUser()">Guardar y continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/legal.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/advisor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
